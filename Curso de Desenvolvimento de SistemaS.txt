@@ -1,0 +1,869 @@
+Curso de Desenvolvimento de Sistemas
+Nome: Roberta Cipriano		Turma:1
+
+
+
+1)mysql> create database TESTE;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
+| teste              |
++--------------------+
+5 rows in set (0.01 sec)
+
+mysql> use teste;
+Database changed
+mysql> drop database teste;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.00 sec)
+
+
+
+2)mysql> create database virtual1;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use virtual1;
+Database changed
+mysql> create table CadFun;
+ERROR 4028 (HY000): A table must have at least one visible column.
+mysql> create table CadFun (
+    -> CODFUN integer not null primary key,
+    -> NOME varchar(40) not null,
+    -> DEPTO char(2),
+    -> FUNCAO char(20),
+    -> SALARIO decimal(10,2)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> show tables;
++--------------------+
+| Tables_in_virtual1 |
++--------------------+
+| cadfun              |
++--------------------+
+1 row in set (0.01 sec)
+
+mysql> describe CadFun;
++---------+---------------+------+-----+---------+-------+
+| Field   | Type          | Null | Key | Default | Extra |
++---------+---------------+------+-----+---------+-------+
+| CODFUN  | int           | NO   | PRI | NULL    |       |
+| NOME    | varchar(40)   | NO   |     | NULL    |       |
+| DEPTO   | char(2)       | YES  |     | NULL    |       |
+| FUNCAO  | char(20)      | YES  |     | NULL    |       |
+| SALARIO | decimal(10,2) | YES  |     | NULL    |       |
++---------+---------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> describe CadFun CODFUN;
++--------+------+------+-----+---------+-------+
+| Field  | Type | Null | Key | Default | Extra |
++--------+------+------+-----+---------+-------+
+| CODFUN | int  | NO   | PRI | NULL    |       |
++--------+------+------+-----+---------+-------+
+1 row in set (0.00 sec)
+
+
+
+3)mysql> insert into cafun
+    -> (CODFUN, NOME, DEPTO, FUNCAO, SALARIO)
+    -> VALUES (44, 'CARLOS ALBERTO', '3', 'VENDEDOR', 1530.00);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CAFUN
+    -> (CODFUN, NOME, DEPTO, FUNCAO, SALARIO)
+    -> VALUES (15, 'MARCOS HENRIQUE', '2', 'GERENTE', 1985.75);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CAFUN
+    -> (CODFUN, NOME, DEPTO, FUNCAO, SALARIO)
+    -> VALUES (7, 'APARECIDA SILVA','3', 'SECRETARIA', 1200.50);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO CAFUN
+    -> (CODFUN, NOME, DEPTO, FUNCAO, SALARIO)
+    -> VALUES (43, 'JACIBA DA SILVA', '3', 'PROGRAMADOR', 1050.00);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CAFUN VALUES (
+    -> 2, 'WILSON DE MACEDO', '3', 'PROGRAMADOR', 1050.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO CAFUN VALUES (
+    -> 5, 'AUGUSTO SOUZA', '3', 'PROGRAMADOR', 1050.00);
+Query OK, 1 row affected (0.01 sec)
+
+
+
+4)mysql> SELECT *FROM CAFUN;
++--------+------------------+-------+-------------+---------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO |
++--------+------------------+-------+-------------+---------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1050.00 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1050.00 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 1200.50 |
+|     15 | MARCOS HENRIQUE  | 2     | GERENTE     | 1985.75 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1050.00 |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1530.00 |
++--------+------------------+-------+-------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT NOME, FUNCAO FROM CAFUN;
++------------------+-------------+
+| NOME             | FUNCAO      |
++------------------+-------------+
+| WILSON DE MACEDO | PROGRAMADOR |
+| AUGUSTO SOUZA    | PROGRAMADOR |
+| APARECIDA SILVA  | SECRETARIA  |
+| MARCOS HENRIQUE  | GERENTE     |
+| JACIBA DA SILVA  | PROGRAMADOR |
+| CARLOS ALBERTO   | VENDEDOR    |
++------------------+-------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT NOME, CODFUN FROM CAFUN
+    -> WHERE DEPTO = '3';
++------------------+--------+
+| NOME             | CODFUN |
++------------------+--------+
+| WILSON DE MACEDO |      2 |
+| AUGUSTO SOUZA    |      5 |
+| APARECIDA SILVA  |      7 |
+| JACIBA DA SILVA  |     43 |
+| CARLOS ALBERTO   |     44 |
++------------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT NOME, SALARIO FROM CAFUN
+    -> ORDER BY NOME;
++------------------+---------+
+| NOME             | SALARIO |
++------------------+---------+
+| APARECIDA SILVA  | 1200.50 |
+| AUGUSTO SOUZA    | 1050.00 |
+| CARLOS ALBERTO   | 1530.00 |
+| JACIBA DA SILVA  | 1050.00 |
+| MARCOS HENRIQUE  | 1985.75 |
+| WILSON DE MACEDO | 1050.00 |
++------------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT NOME, SALARIO FROM CAFUN
+    -> ORDER BY NOME DESC;
++------------------+---------+
+| NOME             | SALARIO |
++------------------+---------+
+| WILSON DE MACEDO | 1050.00 |
+| MARCOS HENRIQUE  | 1985.75 |
+| JACIBA DA SILVA  | 1050.00 |
+| CARLOS ALBERTO   | 1530.00 |
+| AUGUSTO SOUZA    | 1050.00 |
+| APARECIDA SILVA  | 1200.50 |
++------------------+---------+
+6 rows in set (0.00 sec)
+
+mysql>  SELECT NOME, SALARIO FROM CAFUN
+    -> ORDER BY DEPTO, NOME DESC;
++------------------+---------+
+| NOME             | SALARIO |
++------------------+---------+
+| MARCOS HENRIQUE  | 1985.75 |
+| WILSON DE MACEDO | 1050.00 |
+| JACIBA DA SILVA  | 1050.00 |
+| CARLOS ALBERTO   | 1530.00 |
+| AUGUSTO SOUZA    | 1050.00 |
+| APARECIDA SILVA  | 1200.50 |
++------------------+---------+
+6 rows in set (0.00 sec)
+
+mysql>  SELECT DEPTO, SALARIO FROM CAFUN
+    -> ORDER BY DEPTO, NOME DESC;
++-------+---------+
+| DEPTO | SALARIO |
++-------+---------+
+| 2     | 1985.75 |
+| 3     | 1050.00 |
+| 3     | 1050.00 |
+| 3     | 1530.00 |
+| 3     | 1050.00 |
+| 3     | 1200.50 |
++-------+---------+
+6 rows in set (0.00 sec)
+
+mysql>  SELECT NOME FROM CAFUN
+    -> WHERE DEPTO = '3'
+    -> ORDER BY NOME;
++------------------+
+| NOME             |
++------------------+
+| APARECIDA SILVA  |
+| AUGUSTO SOUZA    |
+| CARLOS ALBERTO   |
+| JACIBA DA SILVA  |
+| WILSON DE MACEDO |
++------------------+
+5 rows in set (0.00 sec)
+
+
+
+5)mysql> UPDATE cafun SET SALARIO = 2300.56 WHERE CODFUN = 7;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM cafun WHERE CODFUN = 7;
++--------+-----------------+-------+------------+---------+
+| CODFUN | NOME            | DEPTO | FUNCAO     | SALARIO |
++--------+-----------------+-------+------------+---------+
+|      7 | APARECIDA SILVA | 3     | SECRETARIA | 2300.56 |
++--------+-----------------+-------+------------+---------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM cafun WHERE NOME = 'ANA BASTOS';
+Empty set (0.00 sec)
+
+mysql> update cafun set depto = '3' WHERE NOME = 'ANA BASTOS';
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> SELECT * FROM CAFUN WHERE NOME = 'ANA BASTOS';
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM CAFUN;
++--------+------------------+-------+-------------+---------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO |
++--------+------------------+-------+-------------+---------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1050.00 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1050.00 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2300.56 |
+|     15 | MARCOS HENRIQUE  | 2     | GERENTE     | 1985.75 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1050.00 |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1530.00 |
++--------+------------------+-------+-------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> UPDATE CAFUN SET SALARIO = SALARIO * 1.10;
+Query OK, 6 rows affected, 2 warnings (0.01 sec)
+Rows matched: 6  Changed: 6  Warnings: 2
+
+mysql> SELECT * FROM CAFUN;
++--------+------------------+-------+-------------+---------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO |
++--------+------------------+-------+-------------+---------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 |
+|     15 | MARCOS HENRIQUE  | 2     | GERENTE     | 2184.33 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 |
++--------+------------------+-------+-------------+---------+
+6 rows in set (0.00 sec)
+
+
+
+
+6)mysql> SELECT *FROM CAFUN;
++--------+------------------+-------+-------------+---------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO |
++--------+------------------+-------+-------------+---------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 |
+|     15 | MARCOS HENRIQUE  | 2     | GERENTE     | 2184.33 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 |
++--------+------------------+-------+-------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT DEPTO FROM CAFUN;
++-------+
+| DEPTO |
++-------+
+| 3     |
+| 2     |
++-------+
+2 rows in set (0.00 sec)
+
+mysql> DELETE FROM CAFUN WHERE DEPTO = '2';
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM CAFUN;
++--------+------------------+-------+-------------+---------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO |
++--------+------------------+-------+-------------+---------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 |
++--------+------------------+-------+-------------+---------+
+5 rows in set (0.00 sec)
+
+
+mysql> DELETE FROM cafun WHERE NOME = 'MARCELO SOUZA';
+Query OK, 0 rows affected (0.00 sec)
+
+
+mysql> SELECT * FROM cafun;
++--------+------------------+-------+-------------+---------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO |
++--------+------------------+-------+-------------+---------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 |
++--------+------------------+-------+-------------+---------+
+5 rows in set (0.00 sec)
+
+
+
+
+7)mysql> SELECT * FROM cafun;
++--------+------------------+-------+-------------+---------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO |
++--------+------------------+-------+-------------+---------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 |
++--------+------------------+-------+-------------+---------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE cafun ADD ADMISSAO DATE;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM cafun;
++--------+------------------+-------+-------------+---------+----------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO |
++--------+------------------+-------+-------------+---------+----------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | NULL     |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | NULL     |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 | NULL     |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL     |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 | NULL     |
++--------+------------------+-------+-------------+---------+----------+
+5 rows in set (0.00 sec)
+
+mysql> UPDATE cafun SET ADMISSAO = '2006-01-15' WHERE CODFUN = 2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE cafun SET ADMISSAO = '1999-10-21' WHERE CODFUN = 3;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> UPDATE cafun SET ADMISSAO = '2004-10-21' WHERE CODFUN = 4;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> UPDATE cafun SET ADMISSAO = '2006-04-26' WHERE CODFUN = 5;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE cafun SET ADMISSAO = '1980-05-10' WHERE CODFUN = 7;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE cafun SET ADMISSAO = '1999-12-15' WHERE CODFUN = 9;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> UPDATE cafun SET ADMISSAO = '2000-12-21' WHERE CODFUN = 12;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> UPDATE cafun SET ADMISSAO = '2000-10-21' WHERE CODFUN = 25;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> SELECT * FROM cafun;
++--------+------------------+-------+-------------+---------+------------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   |
++--------+------------------+-------+-------------+---------+------------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 | 1980-05-10 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 | NULL       |
++--------+------------------+-------+-------------+---------+------------+
+5 rows in set (0.00 sec)
+
+
+
+mysql> SELECT NOME, ADMISSAO FROM cafun WHERE MONTH(ADMISSAO) = 12;
+Empty set (0.00 sec)
+
+mysql> SELECT NOME, ADMISSAO FROM cafun WHERE ADMISSAO >= '2000-01-01';
++------------------+------------+
+| NOME             | ADMISSAO   |
++------------------+------------+
+| WILSON DE MACEDO | 2006-01-15 |
+| AUGUSTO SOUZA    | 2006-04-26 |
++------------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO CAFUN VALUES (
+    ->  15, 'MARCOS HENRIQUE', '2', 'GERENTE', 2184.33, '2006-05-25');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CAFUN VALUES (
+    -> 20, 'AUDREY TOLEDO', '2', 'SUPERVISORA', 1700.00, '2006-07-05');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CAFUN VALUES (
+    -> 22, 'SANDRA MANZANO', '2','ANALISTA', 2000.00, '2006-07-01');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CAFUN VALUES (
+    -> 24, 'MARCIO CANUTO', '2', 'PROGRAMADOR', 1200.00, '2006-07-10');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM CAFUN;
++--------+------------------+-------+-------------+---------+------------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   |
++--------+------------------+-------+-------------+---------+------------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 | 1980-05-10 |
+|     15 | MARCOS HENRIQUE  | 2     | GERENTE     | 2184.33 | 2006-05-25 |
+|     20 | AUDREY TOLEDO    | 2     | SUPERVISORA | 1700.00 | 2006-07-05 |
+|     22 | SANDRA MANZANO   | 2     | ANALISTA    | 2000.00 | 2006-07-01 |
+|     24 | MARCIO CANUTO    | 2     | PROGRAMADOR | 1200.00 | 2006-07-10 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 | NULL       |
++--------+------------------+-------+-------------+---------+------------+
+9 rows in set (0.00 sec)
+
+
+
+
+(1 DA PARTE 2)
+8)mysql> SELECT NOME, SALARIO + 100 FROM CAFUN;
++------------------+---------------+
+| NOME             | SALARIO + 100 |
++------------------+---------------+
+| WILSON DE MACEDO |       1255.00 |
+| AUGUSTO SOUZA    |       1255.00 |
+| APARECIDA SILVA  |       2630.62 |
+| MARCOS HENRIQUE  |       2284.33 |
+| AUDREY TOLEDO    |       1800.00 |
+| SANDRA MANZANO   |       2100.00 |
+| MARCIO CANUTO    |       1300.00 |
+| JACIBA DA SILVA  |       1255.00 |
+| CARLOS ALBERTO   |       1783.00 |
++------------------+---------------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT NOME, SALARIO FROM CAFUN;
++------------------+---------+
+| NOME             | SALARIO |
++------------------+---------+
+| WILSON DE MACEDO | 1155.00 |
+| AUGUSTO SOUZA    | 1155.00 |
+| APARECIDA SILVA  | 2530.62 |
+| MARCOS HENRIQUE  | 2184.33 |
+| AUDREY TOLEDO    | 1700.00 |
+| SANDRA MANZANO   | 2000.00 |
+| MARCIO CANUTO    | 1200.00 |
+| JACIBA DA SILVA  | 1155.00 |
+| CARLOS ALBERTO   | 1683.00 |
++------------------+---------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT NOME, SALARIO * 1.20 FROM CAFUN;
++------------------+----------------+
+| NOME             | SALARIO * 1.20 |
++------------------+----------------+
+| WILSON DE MACEDO |      1386.0000 |
+| AUGUSTO SOUZA    |      1386.0000 |
+| APARECIDA SILVA  |      3036.7440 |
+| MARCOS HENRIQUE  |      2621.1960 |
+| AUDREY TOLEDO    |      2040.0000 |
+| SANDRA MANZANO   |      2400.0000 |
+| MARCIO CANUTO    |      1440.0000 |
+| JACIBA DA SILVA  |      1386.0000 |
+| CARLOS ALBERTO   |      2019.6000 |
++------------------+----------------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT NOME, SALARIO FROM CAFUN;
++------------------+---------+
+| NOME             | SALARIO |
++------------------+---------+
+| WILSON DE MACEDO | 1155.00 |
+| AUGUSTO SOUZA    | 1155.00 |
+| APARECIDA SILVA  | 2530.62 |
+| MARCOS HENRIQUE  | 2184.33 |
+| AUDREY TOLEDO    | 1700.00 |
+| SANDRA MANZANO   | 2000.00 |
+| MARCIO CANUTO    | 1200.00 |
+| JACIBA DA SILVA  | 1155.00 |
+| CARLOS ALBERTO   | 1683.00 |
++------------------+---------+
+9 rows in set (0.00 sec)
+
+
+
+
+
+9)mysql> SELECT * FROM CAFUN WHERE DEPTO = '5';
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM CAFUN WHERE FUNCAO = 'VENDEDOR';
++--------+----------------+-------+----------+---------+----------+
+| CODFUN | NOME           | DEPTO | FUNCAO   | SALARIO | ADMISSAO |
++--------+----------------+-------+----------+---------+----------+
+|     44 | CARLOS ALBERTO | 3     | VENDEDOR | 1683.00 | NULL     |
++--------+----------------+-------+----------+---------+----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM cafun WHERE SALARIO <= 1700;
++--------+------------------+-------+-------------+---------+------------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   |
++--------+------------------+-------+-------------+---------+------------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |
+|     20 | AUDREY TOLEDO    | 2     | SUPERVISORA | 1700.00 | 2006-07-05 |
+|     24 | MARCIO CANUTO    | 2     | PROGRAMADOR | 1200.00 | 2006-07-10 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 | NULL       |
++--------+------------------+-------+-------------+---------+------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT * FROM cafun WHERE SALARIO > 1700 + 50;
++--------+-----------------+-------+------------+---------+------------+
+| CODFUN | NOME            | DEPTO | FUNCAO     | SALARIO | ADMISSAO   |
++--------+-----------------+-------+------------+---------+------------+
+|      7 | APARECIDA SILVA | 3     | SECRETARIA | 2530.62 | 1980-05-10 |
+|     15 | MARCOS HENRIQUE | 2     | GERENTE    | 2184.33 | 2006-05-25 |
+|     22 | SANDRA MANZANO  | 2     | ANALISTA   | 2000.00 | 2006-07-01 |
++--------+-----------------+-------+------------+---------+------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM cafun WHERE SALARIO > (1700 + 50);
++--------+-----------------+-------+------------+---------+------------+
+| CODFUN | NOME            | DEPTO | FUNCAO     | SALARIO | ADMISSAO   |
++--------+-----------------+-------+------------+---------+------------+
+|      7 | APARECIDA SILVA | 3     | SECRETARIA | 2530.62 | 1980-05-10 |
+|     15 | MARCOS HENRIQUE | 2     | GERENTE    | 2184.33 | 2006-05-25 |
+|     22 | SANDRA MANZANO  | 2     | ANALISTA   | 2000.00 | 2006-07-01 |
++--------+-----------------+-------+------------+---------+------------+
+3 rows in set (0.00 sec)
+
+
+
+
+10)mysql> SELECT * FROM CAFUN
+    -> WHERE (DEPTO = '3') AND (FUNCAO = 'PROGRAMADOR');
++--------+------------------+-------+-------------+---------+------------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   |
++--------+------------------+-------+-------------+---------+------------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |
++--------+------------------+-------+-------------+---------+------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *FROM CAFUN
+    -> WHERE (DEPTO = '3') OR (DEPTO = '5');
++--------+------------------+-------+-------------+---------+------------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   |
++--------+------------------+-------+-------------+---------+------------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 | 1980-05-10 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 | NULL       |
++--------+------------------+-------+-------------+---------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM CAFUN
+    -> WHERE NOT (FUNCAO = 'VENDEDOR');
++--------+------------------+-------+-------------+---------+------------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   |
++--------+------------------+-------+-------------+---------+------------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 | 1980-05-10 |
+|     15 | MARCOS HENRIQUE  | 2     | GERENTE     | 2184.33 | 2006-05-25 |
+|     20 | AUDREY TOLEDO    | 2     | SUPERVISORA | 1700.00 | 2006-07-05 |
+|     22 | SANDRA MANZANO   | 2     | ANALISTA    | 2000.00 | 2006-07-01 |
+|     24 | MARCIO CANUTO    | 2     | PROGRAMADOR | 1200.00 | 2006-07-10 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |
++--------+------------------+-------+-------------+---------+------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT * FROM CAFUN
+    -> WHERE (DEPTO = '5') XOR (FUNCAO = 'PROGRAMADOR');
++--------+------------------+-------+-------------+---------+------------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   |
++--------+------------------+-------+-------------+---------+------------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |
+|     24 | MARCIO CANUTO    | 2     | PROGRAMADOR | 1200.00 | 2006-07-10 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |
++--------+------------------+-------+-------------+---------+------------+
+4 rows in set (0.00 sec)
+
+
+
+11)mysql> ALTER TABLE CAFUN ADD FILHOS SMALLINT;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE MORTO ADD FILHOS SMALLINT;
+ERROR 1146 (42S02): Table 'virtual1.morto' doesn't exist
+
+mysql> ALTER TABLE MORTO ADD FILHOS SMALLINT;
+ERROR 1146 (42S02): Table 'virtual1.morto' doesn't exist
+
+mysql> SELECT NOME, FILHOS FROM cafun;
++------------------+--------+
+| NOME             | FILHOS |
++------------------+--------+
+| WILSON DE MACEDO |   NULL |
+| AUGUSTO SOUZA    |   NULL |
+| APARECIDA SILVA  |   NULL |
+| MARCOS HENRIQUE  |   NULL |
+| AUDREY TOLEDO    |   NULL |
+| SANDRA MANZANO   |   NULL |
+| MARCIO CANUTO    |   NULL |
+| JACIBA DA SILVA  |   NULL |
+| CARLOS ALBERTO   |   NULL |
++------------------+--------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT CODFUN, NOME, FILHOS FROM cafun;
++--------+------------------+--------+
+| CODFUN | NOME             | FILHOS |
++--------+------------------+--------+
+|      2 | WILSON DE MACEDO |   NULL |
+|      5 | AUGUSTO SOUZA    |   NULL |
+|      7 | APARECIDA SILVA  |   NULL |
+|     15 | MARCOS HENRIQUE  |   NULL |
+|     20 | AUDREY TOLEDO    |   NULL |
+|     22 | SANDRA MANZANO   |   NULL |
+|     24 | MARCIO CANUTO    |   NULL |
+|     43 | JACIBA DA SILVA  |   NULL |
+|     44 | CARLOS ALBERTO   |   NULL |
++--------+------------------+--------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT CODFUN, NOME, FILHOS FROM cafun
+    -> WHERE FILHOS IS NULL;
++--------+------------------+--------+
+| CODFUN | NOME             | FILHOS |
++--------+------------------+--------+
+|      2 | WILSON DE MACEDO |   NULL |
+|      5 | AUGUSTO SOUZA    |   NULL |
+|      7 | APARECIDA SILVA  |   NULL |
+|     15 | MARCOS HENRIQUE  |   NULL |
+|     20 | AUDREY TOLEDO    |   NULL |
+|     22 | SANDRA MANZANO   |   NULL |
+|     24 | MARCIO CANUTO    |   NULL |
+|     43 | JACIBA DA SILVA  |   NULL |
+|     44 | CARLOS ALBERTO   |   NULL |
++--------+------------------+--------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT CODFUN, NOME, FILHOS FROM cafun
+    -> WHERE NOT FILHOS IS NULL;
+Empty set (0.00 sec)
+
+mysql> SELECT CODFUN, NOME, FILHOS FROM cafun
+    -> WHERE FILHOS IS NOT NULL;
+Empty set (0.00 sec)
+
+mysql> SELECT CODFUN, NOME, FILHOS FROM cafun
+    -> WHERE NOT (FILHOS IS NULL);
+Empty set (0.00 sec)
+
+mysql> UPDATE cafun SET FILHOS = 1 WHERE CODFUN = 2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE cafun SET FILHOS = 3 WHERE CODFUN = 3;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> UPDATE cafun SET FILHOS = 2 WHERE CODFUN = 5;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE cafun SET FILHOS = 1 WHERE CODFUN = 9;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> UPDATE cafun SET FILHOS = 4 WHERE CODFUN = 20;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE cafun SET FILHOS = 3 WHERE CODFUN = 25;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> SELECT CODFUN, NOME, FILHOS FROM cafun;
++--------+------------------+--------+
+| CODFUN | NOME             | FILHOS |
++--------+------------------+--------+
+|      2 | WILSON DE MACEDO |      1 |
+|      5 | AUGUSTO SOUZA    |      2 |
+|      7 | APARECIDA SILVA  |   NULL |
+|     15 | MARCOS HENRIQUE  |   NULL |
+|     20 | AUDREY TOLEDO    |      4 |
+|     22 | SANDRA MANZANO   |   NULL |
+|     24 | MARCIO CANUTO    |   NULL |
+|     43 | JACIBA DA SILVA  |   NULL |
+|     44 | CARLOS ALBERTO   |   NULL |
++--------+------------------+--------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT CODFUN, NOME, FILHOS FROM cafun
+    -> WHERE FILHOS IS NULL;
++--------+-----------------+--------+
+| CODFUN | NOME            | FILHOS |
++--------+-----------------+--------+
+|      7 | APARECIDA SILVA |   NULL |
+|     15 | MARCOS HENRIQUE |   NULL |
+|     22 | SANDRA MANZANO  |   NULL |
+|     24 | MARCIO CANUTO   |   NULL |
+|     43 | JACIBA DA SILVA |   NULL |
+|     44 | CARLOS ALBERTO  |   NULL |
++--------+-----------------+--------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT CODFUN, NOME, FILHOS FROM cafun
+    -> WHERE NOT (FILHOS IS NULL);
++--------+------------------+--------+
+| CODFUN | NOME             | FILHOS |
++--------+------------------+--------+
+|      2 | WILSON DE MACEDO |      1 |
+|      5 | AUGUSTO SOUZA    |      2 |
+|     20 | AUDREY TOLEDO    |      4 |
++--------+------------------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM cafun
+    -> WHERE SALARIO BETWEEN 1700 AND 2000;
++--------+----------------+-------+-------------+---------+------------+--------+
+| CODFUN | NOME           | DEPTO | FUNCAO      | SALARIO | ADMISSAO   | FILHOS |
++--------+----------------+-------+-------------+---------+------------+--------+
+|     20 | AUDREY TOLEDO  | 2     | SUPERVISORA | 1700.00 | 2006-07-05 |      4 |
+|     22 | SANDRA MANZANO | 2     | ANALISTA    | 2000.00 | 2006-07-01 |   NULL |
++--------+----------------+-------+-------------+---------+------------+--------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM CAFUN
+    -> WHERE SALARIO NOT BETWEEN 1700 AND 2000;
++--------+------------------+-------+-------------+---------+------------+--------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   | FILHOS |
++--------+------------------+-------+-------------+---------+------------+--------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |      1 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |      2 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 | 1980-05-10 |   NULL |
+|     15 | MARCOS HENRIQUE  | 2     | GERENTE     | 2184.33 | 2006-05-25 |   NULL |
+|     24 | MARCIO CANUTO    | 2     | PROGRAMADOR | 1200.00 | 2006-07-10 |   NULL |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |   NULL |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 | NULL       |   NULL |
++--------+------------------+-------+-------------+---------+------------+--------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT * FROM cafun
+    ->  WHERE DEPTO IN ('2', '3');
++--------+------------------+-------+-------------+---------+------------+--------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   | FILHOS |
++--------+------------------+-------+-------------+---------+------------+--------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |      1 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |      2 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 | 1980-05-10 |   NULL |
+|     15 | MARCOS HENRIQUE  | 2     | GERENTE     | 2184.33 | 2006-05-25 |   NULL |
+|     20 | AUDREY TOLEDO    | 2     | SUPERVISORA | 1700.00 | 2006-07-05 |      4 |
+|     22 | SANDRA MANZANO   | 2     | ANALISTA    | 2000.00 | 2006-07-01 |   NULL |
+|     24 | MARCIO CANUTO    | 2     | PROGRAMADOR | 1200.00 | 2006-07-10 |   NULL |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |   NULL |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 | NULL       |   NULL |
++--------+------------------+-------+-------------+---------+------------+--------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT * FROM cafun
+    -> WHERE DEPTO NOT IN ('2', '3');
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM cafun WHERE NOME LIKE 'A%';
++--------+-----------------+-------+-------------+---------+------------+--------+
+| CODFUN | NOME            | DEPTO | FUNCAO      | SALARIO | ADMISSAO   | FILHOS |
++--------+-----------------+-------+-------------+---------+------------+--------+
+|      5 | AUGUSTO SOUZA   | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |      2 |
+|      7 | APARECIDA SILVA | 3     | SECRETARIA  | 2530.62 | 1980-05-10 |   NULL |
+|     20 | AUDREY TOLEDO   | 2     | SUPERVISORA | 1700.00 | 2006-07-05 |      4 |
++--------+-----------------+-------+-------------+---------+------------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM cafun WHERE NOME LIKE '_A%';
++--------+-----------------+-------+-------------+---------+------------+--------+
+| CODFUN | NOME            | DEPTO | FUNCAO      | SALARIO | ADMISSAO   | FILHOS |
++--------+-----------------+-------+-------------+---------+------------+--------+
+|     15 | MARCOS HENRIQUE | 2     | GERENTE     | 2184.33 | 2006-05-25 |   NULL |
+|     22 | SANDRA MANZANO  | 2     | ANALISTA    | 2000.00 | 2006-07-01 |   NULL |
+|     24 | MARCIO CANUTO   | 2     | PROGRAMADOR | 1200.00 | 2006-07-10 |   NULL |
+|     43 | JACIBA DA SILVA | 3     | PROGRAMADOR | 1155.00 | NULL       |   NULL |
+|     44 | CARLOS ALBERTO  | 3     | VENDEDOR    | 1683.00 | NULL       |   NULL |
++--------+-----------------+-------+-------------+---------+------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM cafun WHERE NOME LIKE '%AN%';
++--------+----------------+-------+-------------+---------+------------+--------+
+| CODFUN | NOME           | DEPTO | FUNCAO      | SALARIO | ADMISSAO   | FILHOS |
++--------+----------------+-------+-------------+---------+------------+--------+
+|     22 | SANDRA MANZANO | 2     | ANALISTA    | 2000.00 | 2006-07-01 |   NULL |
+|     24 | MARCIO CANUTO  | 2     | PROGRAMADOR | 1200.00 | 2006-07-10 |   NULL |
++--------+----------------+-------+-------------+---------+------------+--------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM cAfun WHERE SALARIO LIKE '%6';
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM cafun WHERE SALARIO LIKE '_5%2';
++--------+-----------------+-------+------------+---------+------------+--------+
+| CODFUN | NOME            | DEPTO | FUNCAO     | SALARIO | ADMISSAO   | FILHOS |
++--------+-----------------+-------+------------+---------+------------+--------+
+|      7 | APARECIDA SILVA | 3     | SECRETARIA | 2530.62 | 1980-05-10 |   NULL |
++--------+-----------------+-------+------------+---------+------------+--------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM cafun WHERE NOME NOT LIKE '%AN%';
++--------+------------------+-------+-------------+---------+------------+--------+
+| CODFUN | NOME             | DEPTO | FUNCAO      | SALARIO | ADMISSAO   | FILHOS |
++--------+------------------+-------+-------------+---------+------------+--------+
+|      2 | WILSON DE MACEDO | 3     | PROGRAMADOR | 1155.00 | 2006-01-15 |      1 |
+|      5 | AUGUSTO SOUZA    | 3     | PROGRAMADOR | 1155.00 | 2006-04-26 |      2 |
+|      7 | APARECIDA SILVA  | 3     | SECRETARIA  | 2530.62 | 1980-05-10 |   NULL |
+|     15 | MARCOS HENRIQUE  | 2     | GERENTE     | 2184.33 | 2006-05-25 |   NULL |
+|     20 | AUDREY TOLEDO    | 2     | SUPERVISORA | 1700.00 | 2006-07-05 |      4 |
+|     43 | JACIBA DA SILVA  | 3     | PROGRAMADOR | 1155.00 | NULL       |   NULL |
+|     44 | CARLOS ALBERTO   | 3     | VENDEDOR    | 1683.00 | NULL       |   NULL |
++--------+------------------+-------+-------------+---------+------------+--------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT NOME, SALARIO FROM cafun WHERE SALARIO LIKE  '3%';
+
+Empty set (0.00 sec)
